@@ -1,0 +1,44 @@
+import { Button, VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "My Rust Application";
+    width: 600px;
+    height: 400px;
+
+    in-out property<int> counter: 0;
+
+    VerticalBox {
+        alignment: center;
+        spacing: 20px;
+
+        Text {
+            text: "Welcome to Rust UI";
+            font-size: 26px;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: "Counter: " + root.counter;
+            horizontal-alignment: center;
+        }
+
+        HorizontalBox {
+            alignment: center;
+            spacing: 10px;
+
+            Button {
+                text: "Increment";
+                clicked => {
+                    root.counter += 1;
+                }
+            }
+
+            Button {
+                text: "Reset";
+                clicked => {
+                    root.counter = 0;
+                }
+            }
+        }
+    }
+}
