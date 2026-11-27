@@ -1,0 +1,21 @@
+import { VerticalBox } from "std-widgets.slint";
+
+export component OthersWidget inherits Rectangle {
+    VerticalBox {
+        alignment: center;
+        spacing: 15px;
+        padding: 20px;
+
+        Text {
+            text: "Other Options";
+            font-size: 26px;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: "Additional features and settings will appear here.";
+            font-size: 16px;
+            horizontal-alignment: center;
+        }
+    }
+}

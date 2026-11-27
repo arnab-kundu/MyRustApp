@@ -1,0 +1,89 @@
+import { Button, VerticalBox, HorizontalBox, LineEdit } from "std-widgets.slint";
+
+export component CalculatorWidget inherits Rectangle {
+    property <string> num1: "0";
+    property <string> num2: "0";
+    property <string> result: "0";
+
+    VerticalBox {
+        alignment: center;
+        spacing: 20px;
+        padding: 20px;
+
+        Text {
+            text: "Simple Calculator";
+            font-size: 26px;
+            horizontal-alignment: center;
+        }
+
+        HorizontalBox {
+            alignment: center;
+            spacing: 15px;
+
+            LineEdit {
+                placeholder-text: "Number 1";
+                text <=> root.num1;
+                preferred-width: 120px;
+            }
+
+            LineEdit {
+                placeholder-text: "Number 2";
+                text <=> root.num2;
+                preferred-width: 120px;
+            }
+        }
+
+        HorizontalBox {
+            alignment: center;
+            spacing: 10px;
+
+            Button {
+                text: "+";
+                clicked => {
+                    root.result = (root.num1.to-float() + root.num2.to-float());
+                }
+            }
+
+            Button {
+                text: "-";
+                clicked => {
+                    root.result = (root.num1.to-float() - root.num2.to-float());
+                }
+            }
+
+            Button {
+                text: "*";
+                clicked => {
+                    root.result = (root.num1.to-float() * root.num2.to-float());
+                }
+            }
+
+            Button {
+                text: "/";
+                clicked => {
+                    if root.num2.to-float() == 0 {
+                        root.result = "Error: Division by zero";
+                    } else {
+                        root.result = (root.num1.to-float() / root.num2.to-float());
+                    }
+                }
+            }
+        }
+
+        HorizontalBox {
+            alignment: center;
+            spacing: 10px;
+
+            Text {
+                text: "Result: ";
+                font-size: 18px;
+            }
+
+            Text {
+                text: root.result;
+                font-size: 18px;
+                font-weight: 700;
+            }
+        }
+    }
+}
