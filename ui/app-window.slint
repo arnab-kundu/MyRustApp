@@ -16,8 +16,8 @@ export component MainWindow inherits Window {
 
         // Drawer Menu on the left
         Rectangle {
-            width: 160px;
-            background: #2d3748;
+            width: 170px;
+            background: #111827;
 
             VerticalBox {
                 padding: 15px;
@@ -31,26 +31,77 @@ export component MainWindow inherits Window {
                     font-weight: 700;
                 }
 
-                Rectangle { height: 1px; background: #4a5568; }
+                Rectangle { height: 1px; background: #374151; }
 
-                Button {
-                    text: "1. Calculator";
-                    clicked => {
-                        root.current-view = "calculator";
+                // 1. Calculator Tab Indicator
+                Rectangle {
+                    height: 40px;
+                    border-radius: 6px;
+                    background: root.current-view == "calculator" ? #3b82f6 : #1f2937;
+
+                    HorizontalBox {
+                        padding-left: 12px;
+                        alignment: start;
+                        Text {
+                            text: "1. Calculator";
+                            color: root.current-view == "calculator" ? #ffffff : #9ca3af;
+                            font-size: 14px;
+                            font-weight: root.current-view == "calculator" ? 700 : 400;
+                        }
+                    }
+
+                    TouchArea {
+                        clicked => {
+                            root.current-view = "calculator";
+                        }
                     }
                 }
 
-                Button {
-                    text: "2. Weather";
-                    clicked => {
-                        root.current-view = "weather";
+                // 2. Weather Tab Indicator
+                Rectangle {
+                    height: 40px;
+                    border-radius: 6px;
+                    background: root.current-view == "weather" ? #3b82f6 : #1f2937;
+
+                    HorizontalBox {
+                        padding-left: 12px;
+                        alignment: start;
+                        Text {
+                            text: "2. Weather";
+                            color: root.current-view == "weather" ? #ffffff : #9ca3af;
+                            font-size: 14px;
+                            font-weight: root.current-view == "weather" ? 700 : 400;
+                        }
+                    }
+
+                    TouchArea {
+                        clicked => {
+                            root.current-view = "weather";
+                        }
                     }
                 }
 
-                Button {
-                    text: "3. Others";
-                    clicked => {
-                        root.current-view = "others";
+                // 3. Others Tab Indicator
+                Rectangle {
+                    height: 40px;
+                    border-radius: 6px;
+                    background: root.current-view == "others" ? #3b82f6 : #1f2937;
+
+                    HorizontalBox {
+                        padding-left: 12px;
+                        alignment: start;
+                        Text {
+                            text: "3. Others";
+                            color: root.current-view == "others" ? #ffffff : #9ca3af;
+                            font-size: 14px;
+                            font-weight: root.current-view == "others" ? 700 : 400;
+                        }
+                    }
+
+                    TouchArea {
+                        clicked => {
+                            root.current-view = "others";
+                        }
                     }
                 }
             }
@@ -58,7 +109,7 @@ export component MainWindow inherits Window {
 
         // Content Area on the right
         Rectangle {
-            background: #f7fafc;
+            background: #1a202c;
 
             CalculatorWidget {
                 visible: root.current-view == "calculator";

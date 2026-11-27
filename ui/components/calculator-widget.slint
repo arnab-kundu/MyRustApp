@@ -1,6 +1,8 @@
 import { Button, VerticalBox, HorizontalBox, LineEdit } from "std-widgets.slint";
 
 export component CalculatorWidget inherits Rectangle {
+    background: #1a202c;
+
     property <string> num1: "0";
     property <string> num2: "0";
     property <string> result: "0";
@@ -13,6 +15,7 @@ export component CalculatorWidget inherits Rectangle {
         Text {
             text: "Simple Calculator";
             font-size: 26px;
+            color: #f7fafc;
             horizontal-alignment: center;
         }
 
@@ -77,12 +80,14 @@ export component CalculatorWidget inherits Rectangle {
             Text {
                 text: "Result: ";
                 font-size: 18px;
+                color: #e2e8f0;
             }
 
             Text {
                 text: root.result;
                 font-size: 18px;
                 font-weight: 700;
+                color: #63b3ed;
             }
         }
     }

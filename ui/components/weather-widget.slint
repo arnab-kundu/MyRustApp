@@ -1,6 +1,8 @@
 import { VerticalBox } from "std-widgets.slint";
 
 export component WeatherWidget inherits Rectangle {
+    background: #1a202c;
+
     VerticalBox {
         alignment: center;
         spacing: 15px;
@@ -9,12 +11,14 @@ export component WeatherWidget inherits Rectangle {
         Text {
             text: "Weather Information";
             font-size: 26px;
+            color: #f7fafc;
             horizontal-alignment: center;
         }
 
         Text {
             text: "Sunny, 22°C\nCity: Default City";
             font-size: 18px;
+            color: #a0aec0;
             horizontal-alignment: center;
         }
     }
